@@ -1,12 +1,16 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: "{{ .Release.Name }}-{{ .Release.Revision }}"
+  name: {{ .Release.Name }}-keygen
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
 spec:
-  ttlSecondsAfterFinished: 300
+  backoffLimit: 4
   template:
     spec:
-      serviceAccountName: {{ .Release.Name }}
+      serviceAccountName: {{ .Release.Name }}-keygen
       containers:
       - name: ssh-keygen
         image: "{{ .Values.image.repository }}:{{ tpl .Values.image.tag $ }}"
@@ -17,7 +21,7 @@ spec:
           - |
             cd /etc/ssh
             for key_type in rsa ecdsa ed25519; do
-              if kubectl get secrets {{ .Release.Name }}-${key_type} -o name; then
+              if kubectl get secret {{ .Release.Name }}-${key_type} -o name; then
                 continue
               fi
               lengh=4096
@@ -35,4 +39,4 @@ spec:
         - name: opt
           emptyDir: {}
       restartPolicy: Never
-  backoffLimit: 4
+      imagePullSecrets: {{ .Values.image.imagePullSecrets | toJson }}

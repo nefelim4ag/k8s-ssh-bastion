@@ -107,10 +107,6 @@ spec:
         configMap:
           name: {{ .Release.Name }}-usr-share-initscripts
           defaultMode: 0755
-      - name: {{ .Release.Name }}-dsa
-        secret:
-          secretName: {{ .Release.Name }}-dsa
-          defaultMode: 0600
       - name: {{ .Release.Name }}-rsa
         secret:
           secretName: {{ .Release.Name }}-rsa
