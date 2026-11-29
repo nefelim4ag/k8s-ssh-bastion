@@ -1,6 +1,15 @@
 apiVersion: v1
 entries:
   k8s-ssh-bastion:
+  - apiVersion: v2
+    appVersion: 0.6.0
+    created: "2026-11-29T01:16:40.417941264Z"
+    description: A Helm chart for k8s bastion
+    digest: aa30ffdb748fd0b4f16b9a07db973ee9542e8c5048a2cdca354f54383e112fad
+    name: k8s-ssh-bastion
+    urls:
+    - https://github.com/nefelim4ag/k8s-ssh-bastion/releases/download/k8s-ssh-bastion-0.6.0/k8s-ssh-bastion-0.6.0.tgz
+    version: 0.6.0
   - apiVersion: v1
     appVersion: 0.5.0
     created: "2024-07-03T15:56:42.797024223Z"
@@ -118,4 +127,4 @@ entries:
     urls:
     - https://github.com/Nefelim4ag/k8s-ssh-bastion/releases/download/k8s-ssh-bastion-0.3.1/k8s-ssh-bastion-0.3.1.tgz
     version: 0.3.1
-generated: "2024-07-03T15:56:42.797115012Z"
+generated: "2026-11-29T01:16:40.418118197Z"
